@@ -1,0 +1,8 @@
+{
+  "name": "NexGen Marketing",
+  "description": "International digital marketing agency specializing in Meta Ads, TikTok Ads, Google Ads, SEO optimization, lead generation, and performance growth strategy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

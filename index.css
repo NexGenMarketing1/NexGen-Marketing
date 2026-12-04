@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy: #040817;
+  --color-surface: #0A1128;
+  --color-surface-elevated: #0F193B;
+  --color-azure: #38BDF8;
+  --color-cobalt: #2563EB;
+  --color-silver: #F4F7FC;
+  --color-slate: #94A3B8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #040817;
+    color: #F4F7FC;
+    color-scheme: dark;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes floatSlowOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(48px, 32px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlowTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-44px, -28px, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@keyframes floatSlowThree {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(32px, -36px, 0) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.ambient-orb-1 {
+  animation: floatSlowOne 18s ease-in-out infinite;
+}
+
+.ambient-orb-2 {
+  animation: floatSlowTwo 22s ease-in-out infinite;
+}
+
+.ambient-orb-3 {
+  animation: floatSlowThree 25s ease-in-out infinite;
+}
+
+/* Soft glow utilities for cards & buttons */
+.btn-soft-primary {
+  box-shadow: 0 6px 24px -4px rgba(56, 189, 248, 0.35);
+}
+
+.btn-soft-primary:hover {
+  box-shadow: 0 10px 30px -4px rgba(56, 189, 248, 0.5);
+}
+
+.card-soft-glow:hover {
+  box-shadow: 0 12px 36px -12px rgba(56, 189, 248, 0.22);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
